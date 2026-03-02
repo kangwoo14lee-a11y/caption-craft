@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caption Craft | AI Social Media Caption Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">✧</span>
+        <span class="logo-text">Caption Craft</span>
+      </a>
+      <div class="header-actions">
+        <a href="#pricing" class="btn-pro" id="btn-pro-nav">Pro</a>
+        <button class="btn-icon" id="btn-settings" aria-label="Settings" title="API Settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="hero">
+      <h1 class="hero-title">Craft the perfect <span class="gradient-text">caption</span></h1>
+      <p class="hero-desc">Describe your post, pick your platform and tone — AI writes captions that get engagement.</p>
+    </section>
+
+    <section class="generator-section">
+      <div class="generator-card">
+        <div class="input-panel">
+          <div class="form-group">
+            <label for="topic-input">What's your post about?</label>
+            <textarea id="topic-input" class="input-textarea" rows="3" placeholder="e.g. Just launched my new coffee brand! Organic beans from Colombia, sustainable packaging, perfect for morning routines." maxlength="500"></textarea>
+            <span class="char-count"><span id="char-count">0</span>/500</span>
+          </div>
+
+          <div class="options-grid">
+            <div class="form-group">
+              <label for="platform-select">Platform</label>
+              <select id="platform-select" class="select-field">
+                <option value="instagram">Instagram</option>
+                <option value="twitter" class="pro-only">Twitter / X</option>
+                <option value="linkedin" class="pro-only">LinkedIn</option>
+                <option value="tiktok" class="pro-only">TikTok</option>
+                <option value="facebook" class="pro-only">Facebook</option>
+                <option value="pinterest" class="pro-only">Pinterest</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="tone-select">Tone</label>
+              <select id="tone-select" class="select-field">
+                <option value="casual">Casual</option>
+                <option value="professional">Professional</option>
+                <option value="funny">Funny</option>
+                <option value="inspirational">Inspirational</option>
+                <option value="witty">Witty</option>
+                <option value="empathetic">Empathetic</option>
+                <option value="bold" class="pro-only">Bold</option>
+                <option value="sarcastic" class="pro-only">Sarcastic</option>
+                <option value="friendly" class="pro-only">Friendly</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="length-select">Length</label>
+              <select id="length-select" class="select-field">
+                <option value="short">Short</option>
+                <option value="medium">Medium</option>
+                <option value="long">Long</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="usage-display-wrap" id="usage-display-wrap">
+            <span id="usage-display" class="usage-display"></span>
+          </div>
+          <div class="checkboxes">
+            <label class="checkbox-label">
+              <input type="checkbox" id="include-hashtags" checked>
+              Include hashtags
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="include-emojis" checked>
+              Include emojis
+            </label>
+          </div>
+
+          <button id="btn-generate" class="btn-primary">
+            <span class="btn-text">Generate Captions</span>
+            <span class="btn-loading" hidden><span class="spinner"></span> Crafting...</span>
+          </button>
+        </div>
+
+        <div class="output-panel">
+          <div class="output-placeholder" id="output-placeholder">
+            <span class="placeholder-icon">✨</span>
+            <p>Your AI-generated captions will appear here</p>
+            <p class="placeholder-hint">Works without a key. Add one in Settings for AI-powered captions.</p>
+          </div>
+          <div id="output-results" class="output-results" hidden>
+            <div class="results-header">
+              <h3>Your captions</h3>
+              <button id="btn-copy-all" class="btn-ghost">Copy all</button>
+            </div>
+            <div id="captions-list" class="captions-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="pricing-section">
+      <h2 class="pricing-title">Choose your plan</h2>
+      <div class="pricing-grid">
+        <div class="pricing-card pricing-free">
+          <h3>Free</h3>
+          <p class="price">$0<span>/month</span></p>
+          <ul class="pricing-features">
+            <li>3 captions per generation</li>
+            <li>6 tone options</li>
+            <li>Instagram only</li>
+            <li>3 generations per day</li>
+          </ul>
+          <span class="pricing-badge current" id="free-badge">Current plan</span>
+        </div>
+        <div class="pricing-card pricing-pro">
+          <span class="card-badge">Popular</span>
+          <h3>Pro</h3>
+          <p class="price">$9<span>/month</span></p>
+          <ul class="pricing-features">
+            <li>5 captions per generation</li>
+            <li>9 tone options</li>
+            <li>All platforms</li>
+            <li>Unlimited generations</li>
+            <li>AI-powered (add your API key)</li>
+          </ul>
+          <button class="btn-upgrade" id="btn-upgrade">Upgrade to Pro</button>
+          <span class="pricing-badge pro-active" id="pro-badge" hidden>Active</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal-settings">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>API Settings</h3>
+        <button class="btn-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="api-provider">Provider</label>
+          <select id="api-provider" class="select-field">
+            <option value="openai">OpenAI (GPT-4o mini)</option>
+            <option value="groq">Groq (Llama, free tier)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="api-key">API Key</label>
+          <input type="password" id="api-key" class="input-field" placeholder="sk-... or gsk_..." autocomplete="off">
+          <p class="form-hint">
+            <strong>OpenAI:</strong> <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com</a><br>
+            <strong>Groq:</strong> Free at <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com</a>
+          </p>
+        </div>
+        <div class="form-group">
+          <label for="payment-url">Pro Payment Link</label>
+          <input type="url" id="payment-url" class="input-field" placeholder="https://buy.stripe.com/..." autocomplete="off">
+          <p class="form-hint">Your Stripe Payment Link for Pro ($9/mo). Create at <a href="https://dashboard.stripe.com/payment-links" target="_blank" rel="noopener">Stripe Dashboard</a>.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="btn-clear-key">Clear Key</button>
+        <button class="btn-primary" id="btn-save-settings">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-upgrade">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Upgrade to Pro</h3>
+        <button class="btn-close" id="btn-close-upgrade">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="upgrade-desc">Pro unlocks more captions, extra tones, all platforms, and unlimited generations.</p>
+        <ul class="upgrade-features">
+          <li>5 captions instead of 3</li>
+          <li>Bold, Sarcastic & Friendly tones</li>
+          <li>All platforms (Twitter, LinkedIn, TikTok, etc.)</li>
+          <li>Unlimited generations per day</li>
+        </ul>
+        <p class="upgrade-price">$9/month</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" id="btn-subscribe">Subscribe — $9/month</button>
+        <p class="payment-hint" id="payment-hint">Add your Stripe Payment Link in Settings to accept payments.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>AI-powered captions. Your key stays in your browser.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
